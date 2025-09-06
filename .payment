@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Details - Support Our Cause</title>
+    <style>
+        :root {
+            --bg-color: #111827;
+            --bg-dark: #1f2937;
+            --bg-darker: #0f172a;
+            --text-color: #f3f4f6;
+            --text-muted: #9ca3af;
+            --primary: #8b5cf6;
+            --primary-light: #a78bfa;
+            --secondary: #ec4899;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --border-color: #374151;
+            --card-bg: #1f2937;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        header {
+            background-color: var(--bg-dark);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem 0;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+        }
+        
+        .breadcrumb {
+            padding: 1rem 0;
+            background-color: var(--bg-darker);
+        }
+        
+        .breadcrumb-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .breadcrumb-link {
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+        
+        .breadcrumb-link:hover {
+            color: var(--primary);
+        }
+        
+        .breadcrumb-separator {
+            color: var(--text-muted);
+        }
+        
+        .payment-header {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .payment-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .paypal .payment-icon { color: #0070ba; }
+        .zelle .payment-icon { color: #00a9e0; }
+        .bitcoin .payment-icon { color: #f7931a; }
+        .bank .payment-icon { color: #4ade80; }
+        
+        .payment-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .payment-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .payment-instructions {
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            background-color: var(--bg-darker);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .instruction-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .instruction-icon {
+            width: 24px;
+            height: 24px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .steps {
+            counter-reset: step-counter;
+        }
+        
+        .step {
+            position: relative;
+            padding: 1.5rem 1rem 1.5rem 4rem;
+            margin-bottom: 1.5rem;
+            border-left: 2px solid var(--border-color);
+            background-color: var(--bg-dark);
+            border-radius: 0.5rem;
+        }
+        
+        .step::before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            left: -13px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 26px;
+            height: 26px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+        
+        .step-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1.125rem;
+        }
+        
+        .step-content {
+            color: var(--text-muted);
+        }
+        
+        .highlight {
+            background-color: rgba(139, 92, 246, 0.2);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+            border-left: 3px solid var(--primary);
+        }
+        
+        .important {
+            background-color: rgba(245, 158, 11, 0.2);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+            border-left: 3px solid var(--warning);
+        }
+        
+        .payment-details {
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+        
+        .detail-card {
+            background-color: var(--bg-darker);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+        
+        .detail-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .detail-content {
+            margin-bottom: 1rem;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+        
+        .detail-value {
+            background-color: var(--bg-dark);
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-family: monospace;
+            word-break: break-all;
+            margin-bottom: 0.5rem;
+        }
+        
+        .qr-code {
+            display: block;
+            max-width: 200px;
+            margin: 1rem auto;
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: var(--text-color);
+            border: 2px solid var(--border-color);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        footer {
+            background-color: var(--bg-darker);
+            padding: 3rem 0 2rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+        
+        .md\:footer-content {
+            flex-direction: row;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-logo-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+        
+        .footer-desc {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            color: var(--text-muted);
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        @media (min-width: 768px) {
+            .footer-content {
+                flex-direction: row;
+            }
+        }
+    </style>
+</head>
+<body class="paypal">
+    <!-- Change body class to 'zelle', 'bitcoin', or 'bank' for different payment methods -->
+    
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <div class="logo-text">Support Our Cause</div>
+                </div>
+                <nav>
+                    <a href="index.html">Home</a>
+                    <a href="#">About</a>
+                    <a href="#">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="breadcrumb">
+        <div class="container">
+            <div class="breadcrumb-container">
+                <a href="index.html" class="breadcrumb-link">Home</a>
+                <span class="breadcrumb-separator">/</span>
+                <a href="index.html" class="breadcrumb-link">Donate</a>
+                <span class="breadcrumb-separator">/</span>
+                <span>PayPal Payment Details</span>
+                <!-- Change to "Zelle Payment Details", "Bitcoin Payment Details", or "Bank Transfer Details" -->
+            </div>
+        </div>
+    </div>
+
+    <main class="container">
+        <div class="payment-header">
+            <div class="payment-icon">💳</div>
+            <!-- Change icon: Zelle=📱, Bitcoin=₿, Bank=🏦 -->
+            <h1 class="payment-title">PayPal Payment Details</h1>
+            <!-- Change title accordingly -->
+            <p class="payment-subtitle">Complete your donation by following the instructions below. Your contribution will help us continue our mission and create lasting change.</p>
+        </div>
+
+        <div class="payment-instructions">
+            <h2 class="instruction-title">
+                <div class="instruction-icon">1</div>
+                How to Complete Your PayPal Donation
+            </h2>
+            <div class="steps">
+                <div class="step">
+                    <h3 class="step-title">Log in to PayPal</h3>
+                    <p class="step-content">Open PayPal on your web browser or mobile app and log in to your account. If you don't have an account, you'll need to create one to proceed.</p>
+                </div>
+                <div class="step">
+                    <h3 class="step-title">Send Payment</h3>
+                    <p class="step-content">Click on "Send & Request" and enter our PayPal email address. Enter the donation amount you wish to contribute.</p>
+                    <div class="highlight">
+                        <strong>PayPal Email:</strong> donations@supportourcause.org
+                    </div>
+                </div>
+                <div class="step">
+                    <h3 class="step-title">Add Reference</h3>
+                    <p class="step-content">In the note section, please include your name and email address so we can properly acknowledge your donation and send you a receipt.</p>
+                    <div class="important">
+                        <strong>Important:</strong> Without your contact information, we won't be able to send you a tax receipt.
+                    </div>
+                </div>
+                <div class="step">
+                    <h3 class="step-title">Confirm & Send</h3>
+                    <p class="step-content">Review all details carefully, then click "Send" to complete your donation. You'll receive a confirmation from PayPal immediately.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="payment-details">
+            <div class="detail-card">
+                <h3 class="detail-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 016.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"></path>
+                    </svg>
+                    PayPal Account Information
+                </h3>
+                <div class="detail-content">
+                    <span class="detail-label">Recipient Name</span>
+                    <div class="detail-value">Support Our Cause Foundation</div>
+                    
+                    <span class="detail-label">PayPal Email Address</span>
+                    <div class="detail-value">donations@supportourcause.org</div>
+                    
+                    <span class="detail-label">Account Type</span>
+                    <div class="detail-value">Verified Business Account</div>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <h3 class="detail-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    Processing Information
+                </h3>
+                <div class="detail-content">
+                    <span class="detail-label">Processing Time</span>
+                    <div class="detail-value">Instant (funds received immediately)</div>
+                    
+                    <span class="detail-label">Transaction Fees</span>
+                    <div class="detail-value">PayPal fees are covered by our organization - 100% of your donation goes to our programs</div>
+                    
+                    <span class="detail-label">Tax Receipt</span>
+                    <div class="detail-value">You'll receive an email receipt within 24 hours for tax purposes</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="index.html" class="btn btn-outline">Cancel Donation</a>
+            <a href="#" class="btn btn-primary" onclick="alert('This would redirect to PayPal in a real implementation')">Proceed to PayPal</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="footer-logo-text">Support Our Cause</div>
+                    </div>
+                    <p class="footer-desc">Making a difference, one donation at a time.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Contact Us</a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; <span id="currentYear">2023</span> Support Our Cause. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // This script would detect which payment method page we're on
+        // In a real implementation, you would have separate pages or use URL parameters
+        // For demonstration, we're showing PayPal, but you can change the body class to see different styling
+        
+        // Function to initialize page based on payment method
+        function initPaymentPage() {
+            const bodyClass = document.body.className;
+            
+            if (bodyClass.includes('paypal')) {
+                document.querySelector('.payment-icon').textContent = '💳';
+                document.querySelector('.payment-title').textContent = 'PayPal Payment Details';
+                document.querySelector('.breadcrumb span:last-child').textContent = 'PayPal Payment Details';
+                document.querySelector('title').textContent = 'PayPal Payment - Support Our Cause';
+            } else if (bodyClass.includes('zelle')) {
+                document.querySelector('.payment-icon').textContent = '📱';
+                document.querySelector('.payment-title').textContent = 'Zelle Payment Details';
+                document.querySelector('.breadcrumb span:last-child').textContent = 'Zelle Payment Details';
+                document.querySelector('title').textContent = 'Zelle Payment - Support Our Cause';
+                
+                // Update instructions for Zelle
+                document.querySelector('.instruction-title').innerHTML = '<div class="instruction-icon">1</div> How to Complete Your Zelle Donation';
+                document.querySelector('.step:nth-child(1) .step-title').textContent = 'Open Your Banking App';
+                document.querySelector('.step:nth-child(1) .step-content').textContent = 'Launch your bank's mobile app or online banking portal that supports Zelle transfers.';
+                
+                document.querySelector('.step:nth-child(2) .step-title').textContent = 'Select Zelle Transfer';
+                document.querySelector('.step:nth-child(2) .step-content').textContent = 'Navigate to the Zelle section and select "Send Money with Zelle".';
+                
+                document.querySelector('.step:nth-child(2) .highlight').innerHTML = '<strong>Zelle Email/Phone:</strong> zelle@supportourcause.org or (555) 123-4567';
+                
+                document.querySelector('.step:nth-child(3) .step-title').textContent = 'Enter Amount & Details';
+                document.querySelector('.step:nth-child(3) .step-content').textContent = 'Enter your donation amount and include your name and email in the memo field for our records.';
+                
+                document.querySelector('.step:nth-child(4) .step-title').textContent = 'Review & Send';
+                document.querySelector('.step:nth-child(4) .step-content').textContent = 'Verify all information is correct, then confirm the transfer. Funds are typically received within minutes.';
+                
+                // Update details card
+                document.querySelector('.detail-card:nth-child(1) .detail-title').innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"></path></svg> Zelle Account Information';
+                document.querySelector('.detail-card:nth-child(1) .detail-label:nth-child(1)').textContent = 'Recipient Name';
+                document.querySelector('.detail-card:nth-child(1) .detail-value:nth-child(2)').textContent = 'Support Our Cause Foundation';
+                document.querySelector('.detail-card:nth-child(1) .detail-label:nth-child(3)').textContent = 'Zelle Email Address';
+                document.querySelector('.detail-card:nth-child(1) .detail-value:nth-child(4)').textContent = 'zelle@supportourcause.org';
+                document.querySelector('.detail-card:nth-child(1) .detail-label:nth-child(5)').textContent = 'Zelle Phone Number';
+                document.querySelector('.detail-card:nth-child(1) .detail-value:nth-child(6)').textContent = '(555) 123-4567';
+                
+                document.querySelector('.btn-primary').onclick = function() {
+                    alert('This would open your banking app with Zelle pre-filled in a real implementation');
+                };
+                document.querySelector('.btn-primary').textContent = 'Send via Zelle';
+                
+            } else if (bodyClass.includes('bitcoin')) {
+                document.querySelector('.payment-icon').textContent = '₿';
+                document.querySelector('.payment-title').textContent = 'Bitcoin Payment Details';
+                document.querySelector('.breadcrumb span:last-child').textContent = 'Bitcoin Payment Details';
+                document.querySelector('title').textContent = 'Bitcoin Payment - Support Our Cause';
+                
+                // Update instructions for Bitcoin
+                document.querySelector('.instruction-title').innerHTML = '<div class="instruction-icon">1</div> How to Complete Your Bitcoin Donation';
+                document.querySelector('.step:nth-child(1) .step-title').textContent = 'Open Your Bitcoin Wallet';
+                document.querySelector('.step:nth-child(1) .step-content').textContent = 'Launch your Bitcoin wallet application on your device (e.g., Coinbase, Blockchain, Electrum, etc.).';
+                
+                document.querySelector('.step:nth-child(2) .step-title').textContent = 'Initiate New Transaction';
+                document.querySelector('.step:nth-child(2) .step-content').textContent = 'Select "Send" or "New Transaction" in your wallet app.';
+                
+                document.querySelector('.step:nth-child(2) .highlight').innerHTML = '<strong>Bitcoin Address:</strong> 1SupportOurCause1Donate1Bitcoin1XYZ';
+                
+                document.querySelector('.step:nth-child(3) .step-title').textContent = 'Enter Amount & Address';
+                document.querySelector('.step:nth-child(3) .step-content').textContent = 'Paste our Bitcoin address and enter the BTC amount equivalent to your desired donation. Check current BTC/USD rates for accuracy.';
+                
+                document.querySelector('.step:nth-child(4) .step-title').textContent = 'Confirm & Broadcast';
+                document.querySelector('.step:nth-child(4) .step-content').textContent = 'Review transaction details, set appropriate miner fees for timely processing, then confirm to broadcast to the Bitcoin network.';
+                
+                // Update details card
+                document.querySelector('.detail-card:nth-child(1) .detail-title').innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"></path></svg> Bitcoin Wallet Information';
+                document.querySelector('.detail-card:nth-child(1) .detail-label:nth-child(1)').textContent = 'Organization Name';
+                document.querySelector('.detail-card:nth-child(1) .detail-value:nth-child(2)').textContent = 'Support Our Cause Foundation';
+                document.querySelector('.detail-card:nth-child(1) .detail-label:nth-child(3)').textContent = 'Bitcoin Address';
+                document.querySelector('.detail-card:nth-child(1) .detail-value:nth-child(4)').textContent = '1SupportOurCause1Donate1Bitcoin1XYZ';
+                document.querySelector('.detail-card:nth-child(1) .detail-label:nth-child(5)').textContent = 'Network';
+                document.querySelector('.detail-card:nth-child(1) .detail-value:nth-child(6)').textContent = 'Bitcoin Mainnet';
+                
+                // Add QR code for Bitcoin
+                const qrContainer = document.createElement('div');
+                qrContainer.innerHTML = '<img src="https://placehold.co/200x200/1f2937/f7931a?text=₿+QR+Code" alt="Bitcoin QR Code" class="qr-code">';
+                document.querySelector('.detail-card:nth-child(1) .detail-content').appendChild(qrContainer);
+                
+                document.querySelector('.btn-primary').onclick = function() {
+                    alert('This would copy the Bitcoin address to clipboard in a real implementation');
+                };
+                document.querySelector('.btn-primary').textContent = 'Copy Bitcoin Address';
+                
+            } else if (bodyClass.includes('bank')) {
+                document.querySelector('.payment-icon').textContent = '🏦';
+                document.querySelector('.payment-title').textContent = 'Bank Transfer Details';
+                document.querySelector('.breadcrumb span:last-child').textContent = 'Bank Transfer Details';
+                document.querySelector('title').textContent = 'Bank Transfer - Support Our Cause';
+                
+                // Update instructions for Bank Transfer
+                document.querySelector('.instruction-title').innerHTML = '<div class="instruction-icon">1</div> How to Complete Your Bank Transfer';
+                document.querySelector('.step:nth-child(1) .step-title').textContent = 'Log in to Online Banking';
+                document.querySelector('.step:nth-child(1) .step-content').textContent = 'Access your bank\'s online portal or mobile app to initiate a wire transfer or ACH payment.';
+                
+                document.querySelector('.step:nth-child(2) .step-title').textContent = 'Enter Recipient Details';
+                document.querySelector('.step:nth-child(2) .step-content').textContent = 'Fill in our bank account information as shown in the details section below.';
+                
+                document.querySelector('.step:nth-child(3) .step-title').textContent = 'Reference Information';
+                document.querySelector('.step:nth-child(3) .step-content').textContent = 'Include "Donation - [Your Name]" in the reference/memo field so we can properly attribute your gift.';
+                
+                document.querySelector('.step:nth-child(4) .step-title').textContent = 'Confirm & Send';
+                document.querySelector('.step:nth-child(4) .step-content').textContent = 'Review all details carefully, then submit the transfer. Processing typically takes 1-3 business days.';
+                
+                // Update details card
+                document.querySelector('.detail-card:nth-child(1) .detail-title').innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"></path></svg> Bank Account Information';
+                document.querySelector('.detail-card:nth-child(1) .detail-label:nth-child(1)').textContent = 'Beneficiary Name';
+                document.querySelector('.detail-card:nth-child(1) .detail-value:nth-child(2)').textContent = 'Support Our Cause Foundation';
+                document.querySelector('.detail-card:nth-child(1) .detail-label:nth-child(3)').textContent = 'Bank Name';
+                document.querySelector('.detail-card:nth-child(1) .detail-value:nth-child(4)').textContent = 'Charitable Giving Bank';
+                document.querySelector('.detail-card:nth-child(1) .detail-label:nth-child(5)').textContent = 'Account Number';
+                document.querySelector('.detail-card:nth-child(1) .detail-value:nth-child(6)').textContent = '9876543210';
+                document.querySelector('.detail-card:nth-child(1) .detail-label:nth-child(7)').textContent = 'Routing Number';
+                document.querySelector('.detail-card:nth-child(1) .detail-value:nth-child(8)').textContent = '110000000';
+                document.querySelector('.detail-card:nth-child(1) .detail-label:nth-child(9)').textContent = 'SWIFT/BIC (International)';
+                document.querySelector('.detail-card:nth-child(1) .detail-value:nth-child(10)').textContent = 'CGBAUS66';
+                
+                document.querySelector('.btn-primary').onclick = function() {
+                    alert('This would download a PDF with bank details in a real implementation');
+                };
+                document.querySelector('.btn-primary').textContent = 'Download Bank Details (PDF)';
+            }
+        }
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', initPaymentPage);
+    </script>
+</body>
+</html>
